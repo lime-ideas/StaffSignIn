@@ -57,13 +57,23 @@ header{position:fixed;top:0;left:0;right:0;text-align:center;padding:16px 12px;f
 .boba-pool{position:absolute;left:7%;right:7%;bottom:5%;height:42%;z-index:10}
 .selfie-boba{position:absolute;border-radius:50%;background-size:cover;background-position:center;border:3px solid #111;box-shadow:0 6px 10px rgba(0,0,0,.4);animation:float 4.6s ease-in-out infinite alternate;z-index:10;cursor:pointer;transition:transform .28s ease, box-shadow .28s ease, z-index .1s ease}
 .selfie-boba:after{display:none}.selfie-boba:before{display:none}
-.selfie-boba.big{border:5px solid #151515;z-index:18;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 13px 20px rgba(0,0,0,.5),0 0 18px rgba(255,255,255,.45),inset -8px -10px 16px rgba(0,0,0,.25)}.selfie-boba.zoomed{animation:none!important;transform:scale(2)!important;z-index:999!important;box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 9px rgba(21,21,21,.92),0 20px 45px rgba(0,0,0,.65),0 0 30px rgba(255,216,77,.75)!important}
+.selfie-boba.big{border:5px solid #151515;z-index:18;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 13px 20px rgba(0,0,0,.5),0 0 18px rgba(255,255,255,.45),inset -8px -10px 16px rgba(0,0,0,.25)}.selfie-boba.zoomed{animation:none!important;transform:scale(2)!important;z-index:999!important;box-shadow:0 18px 38px rgba(0,0,0,.65)!important}
+
+.selfie-boba.featured{
+  animation:none!important;
+  transform:scale(6)!important;
+  z-index:9999!important;
+  box-shadow:
+    0 0 0 4px rgba(0,0,0,.9),
+    0 0 0 9px rgba(0,0,0,.45),
+    0 0 18px rgba(0,0,0,.55)!important;
+}
 .selfie-boba.rise{animation:rise 1.15s ease-in-out forwards}
 @keyframes float{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y))}}
 @keyframes rise{0%{transform:translate(0,0) scale(1)}45%{transform:translate(var(--sx),-115px) scale(1.28)}100%{transform:translate(var(--x),var(--y)) scale(1)}}
 
 #progress{position:fixed;top:12px;right:14px;width:200px;background:rgba(0,0,0,.45);padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);z-index:100;backdrop-filter:blur(8px)}
-#signup-check{position:fixed;top:12px;left:14px;z-index:120}
+#signup-check{position:fixed;top:26px;left:14px;z-index:120}
 #signup-toggle{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-weight:950;cursor:pointer;backdrop-filter:blur(8px)}
 #signup-menu{display:none;margin-top:8px;width:310px;max-height:420px;overflow:hidden;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 18px 45px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
 #signup-menu.open{display:block}
@@ -79,7 +89,7 @@ header{position:fixed;top:0;left:0;right:0;text-align:center;padding:16px 12px;f
   #progress{top:62px;left:50%;right:auto;transform:translateX(-50%);width:min(86vw,340px);z-index:100}
   #bar{height:8px}
   #percent{font-size:12px}
-  #signup-check{top:104px;left:50%;transform:translateX(-50%);width:min(86vw,340px)}
+  #signup-check{top:120px;left:50%;transform:translateX(-50%);width:min(86vw,340px)}
   #signup-toggle{width:100%}
   #signup-menu{width:100%;max-height:360px}
   #signup-list{max-height:280px}
@@ -123,23 +133,65 @@ const pools=["pool1","pool2","pool3","pool4"].map(id=>document.getElementById(id
 const signupToggle=document.getElementById("signup-toggle");
 const signupMenu=document.getElementById("signup-menu");
 const signupList=document.getElementById("signup-list");
+let signedUpStaff=[];
 
-function getPhotoUrl(url){if(!url)return"";if(url.includes("id="))return`https://lh3.googleusercontent.com/u/0/d/${url.split("id=")[1].split("&")[0]}`;if(url.includes("/d/"))return`https://lh3.googleusercontent.com/u/0/d/${url.split("/d/")[1].split("/")[0]}`;return url}
+function getPhotoUrl(url){
+  if(!url)return"";
+  if(url.includes("id="))return`https://lh3.googleusercontent.com/u/0/d/${url.split("id=")[1].split("&")[0]}`;
+  if(url.includes("/d/"))return`https://lh3.googleusercontent.com/u/0/d/${url.split("/d/")[1].split("/")[0]}`;
+  return url;
+}
 
 async function load(){
-  const res=await fetch(API_URL+"?t="+Date.now());
-  const data=await res.json();
-  const list=[...(data.available||[]),...(data.played||[])];
-  const signedUp=list.filter(p=>getPhotoUrl(p.photo));
-  const photos=signedUp.map(p=>getPhotoUrl(p.photo)).filter(Boolean);
-  renderSignupList(signedUp);
+  try{
+    const res=await fetch(API_URL+"?t="+Date.now());
+    const data=await res.json();
+    const list=[...(data.available||[]),...(data.played||[])];
+
+    signedUpStaff=list
+      .map(p=>({
+        name:p.name||"Unnamed Staff",
+        photo:getPhotoUrl(p.photo||"")
+      }))
+      .filter(p=>p.photo);
+
+    renderSignupList();
+    renderBobas();
+    updatePercent();
+  }catch(err){
+    console.error(err);
+    signupList.innerHTML='<div class="signup-row">Could not load selfie list.</div>';
+  }
+}
+
+function renderSignupList(){
+  signupList.innerHTML="";
+  if(!signedUpStaff.length){
+    signupList.innerHTML='<div class="signup-row">No selfies submitted yet.</div>';
+    return;
+  }
+
+  [...signedUpStaff]
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .forEach(person=>{
+      const row=document.createElement("div");
+      row.className="signup-row";
+      row.textContent=person.name;
+      row.dataset.name=person.name;
+      signupList.appendChild(row);
+    });
+}
+
+function renderBobas(){
   pools.forEach(p=>p.innerHTML="");
 
-  photos.forEach((url,i)=>{
+  signedUpStaff.forEach((person,i)=>{
     const el=document.createElement("div");
     const big=i%6===0;
     const size=big?54:36;
+
     el.className="selfie-boba"+(big?" big":"");
+    el.dataset.name=person.name;
     el.style.width=size+"px";
     el.style.height=size+"px";
     el.style.left=Math.random()*82+"%";
@@ -147,63 +199,98 @@ async function load(){
     el.style.setProperty("--x",(Math.random()*38-19)+"px");
     el.style.setProperty("--y",(Math.random()*34-22)+"px");
     el.style.setProperty("--sx",(Math.random()*100-50)+"px");
-    el.style.backgroundImage=`url('${url}')`;
-    el.addEventListener('click', (e) => {
+    el.style.backgroundImage=`url('${person.photo}')`;
+
+    el.addEventListener('click',(e)=>{
       e.stopPropagation();
-      const existing = document.querySelector('.selfie-boba.zoomed');
-      if (existing && existing !== el) existing.classList.remove('zoomed');
-      el.classList.add('zoomed');
-      window.clearTimeout(el._zoomTimer);
-      el._zoomTimer = window.setTimeout(() => {
-        if (el && el.classList) el.classList.remove('zoomed');
-      }, 1800);
+      featureBoba(el,2200,false);
     });
+
     pools[i%4].appendChild(el);
   });
-
-  const pct=Math.min(100,Math.round((photos.length/TOTAL)*100));
-  document.getElementById("fill").style.width=pct+"%";
-  document.getElementById("percent").innerText=pct+"% of staff joined • "+photos.length+" / "+TOTAL;
 }
 
-function renderSignupList(list){
-  signupList.innerHTML="";
-  if(!list.length){
-    signupList.innerHTML='<div class="signup-row">No selfies submitted yet.</div>';
-    return;
-  }
-  list
-    .map(p=>p.name||"Unnamed Staff")
-    .sort((a,b)=>a.localeCompare(b))
-    .forEach(name=>{
-      const row=document.createElement("div");
-      row.className="signup-row";
-      row.textContent=name;
-      signupList.appendChild(row);
-    });
+function updatePercent(){
+  const count=signedUpStaff.length;
+  const pct=Math.min(100,Math.round((count/TOTAL)*100));
+  document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("percent").innerText=pct+"% joined • "+count;
+}
+
+function featureBoba(el,duration=6000,shouldScroll=true){
+  if(!el)return;
+  const old=document.querySelector('.selfie-boba.featured');
+  if(old&&old!==el)old.classList.remove('featured');
+  const oldZoom=document.querySelector('.selfie-boba.zoomed');
+  if(oldZoom&&oldZoom!==el)oldZoom.classList.remove('zoomed');
+
+  if(shouldScroll)el.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
+  el.classList.add('featured');
+  clearTimeout(el._featureTimer);
+  el._featureTimer=setTimeout(()=>{
+    if(el&&el.classList)el.classList.remove('featured');
+  },duration);
 }
 
 function stir(){
-  document.querySelectorAll('.straw').forEach(s=>{s.classList.remove('stir');void s.offsetWidth;s.classList.add('stir')});
-  document.querySelectorAll('.selfie-boba').forEach((b,i)=>{
-    b.classList.remove('rise');
-    b.style.setProperty('--sx',(Math.random()*130-65)+'px');
-    setTimeout(()=>b.classList.add('rise'),i*8);
+  document.querySelectorAll('.straw').forEach(s=>{
+    s.classList.remove('stir');
+    void s.offsetWidth;
+    s.classList.add('stir');
   });
-  setTimeout(()=>document.querySelectorAll('.selfie-boba').forEach(b=>b.classList.remove('rise')),1300);
+
+  const bobas=document.querySelectorAll('.selfie-boba');
+
+  bobas.forEach((b,i)=>{
+    b.classList.remove('rise');
+
+    const centerBias=Math.random()<0.35;
+
+    if(centerBias){
+      b.style.left=(40+Math.random()*20)+'%';
+      b.style.top=(40+Math.random()*20)+'%';
+    }else{
+      b.style.left=(Math.random()*82)+'%';
+      b.style.top=(Math.random()*72)+'%';
+    }
+
+    b.style.setProperty('--sx',(Math.random()*130-65)+'px');
+    b.style.setProperty('--x',(Math.random()*38-19)+'px');
+    b.style.setProperty('--y',(Math.random()*34-22)+'px');
+
+    setTimeout(()=>{
+      b.classList.add('rise');
+    },i*8);
+  });
+
+  setTimeout(()=>{
+    document.querySelectorAll('.selfie-boba').forEach(b=>b.classList.remove('rise'));
+  },1300);
 }
 
 document.querySelectorAll('.cup-wrap,.straw').forEach(el=>el.addEventListener('click',(e)=>{
-  if(e.target.closest('.selfie-boba')) return;
+  if(e.target.closest('.selfie-boba'))return;
   stir();
 }));
+
 signupToggle.addEventListener('click',(e)=>{
   e.stopPropagation();
   signupMenu.classList.toggle('open');
 });
-document.addEventListener('click',(e)=>{
-  if(!e.target.closest('#signup-check')) signupMenu.classList.remove('open');
+
+signupList.addEventListener('click',(e)=>{
+  const row=e.target.closest('.signup-row');
+  if(!row)return;
+  const name=row.dataset.name;
+  const match=document.querySelector(`.selfie-boba[data-name="${CSS.escape(name)}"]`);
+  signupMenu.classList.remove('open');
+  featureBoba(match,6000,true);
 });
+
+document.addEventListener('click',(e)=>{
+  if(!e.target.closest('#signup-check'))signupMenu.classList.remove('open');
+});
+
 load();
 setInterval(load,15000);
 </script>
