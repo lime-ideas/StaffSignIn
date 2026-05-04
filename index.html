@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Staff Appreciation Boba Selfies</title>
+<style>
+:root{--gold:#ffd84d;--ink:#343434;--pink:#f7aaaa}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:#f7aaaa;color:#fff}
+
+#logo-bg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:.07;z-index:0}
+#logo-bg img{width:85vw;max-width:900px}
+
+header{position:fixed;top:0;left:0;right:0;text-align:center;padding:16px 12px;font-size:28px;font-weight:950;letter-spacing:2px;color:#fff;background:rgba(0,0,0,.28);z-index:10;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+#left-stack{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);z-index:1;color:rgba(255,216,77,.34);font-size:clamp(64px,13vw,150px);font-weight:950;line-height:.76;text-align:center;letter-spacing:4px;text-shadow:0 7px 0 rgba(0,0,0,.05);pointer-events:none}
+
+#cup-row{position:absolute;left:50%;top:calc(54% - 111px);transform:translate(-50%,-50%) scale(1.15);width:min(96vw,1180px);height:min(74vh,620px);z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:end;padding:30px 10px 56px}
+
+.cup-wrap{position:relative;width:100%;height:100%;min-height:430px;filter:drop-shadow(0 20px 0 rgba(0,0,0,.08));cursor:pointer}
+.cup-wrap:nth-child(2){transform:rotate(-4deg) translateY(18px)}
+.cup-wrap:nth-child(4){transform:rotate(4deg) translateY(14px)}
+
+.straw{position:absolute;left:52%;top:0;width:18px;height:245px;border:3px solid var(--ink);border-radius:7px;background:rgba(255,255,255,.28);z-index:6;transform:translateX(-50%) rotate(2deg);transform-origin:50% 90%}
+.cup-wrap:nth-child(2) .straw{left:50%;top:8px;transform:translateX(-50%) rotate(30deg)}
+.cup-wrap:nth-child(4) .straw{left:58%;top:4px;transform:translateX(-50%) rotate(-27deg)}
+.straw.stir{animation:stir .9s ease}
+@keyframes stir{0%{transform:translateX(-50%) rotate(2deg)}25%{transform:translateX(-50%) rotate(22deg)}50%{transform:translateX(-50%) rotate(-18deg)}75%{transform:translateX(-50%) rotate(14deg)}100%{transform:translateX(-50%) rotate(2deg)}}
+
+.dome{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:76%;height:120px;border:4px solid var(--ink);border-bottom:none;border-radius:120px 120px 0 0;background:rgba(255,252,231,.83);z-index:3;overflow:hidden}
+.dome:before{content:"";position:absolute;left:18%;top:20%;width:20%;height:58%;border-radius:50%;border-left:8px solid rgba(255,255,255,.64);transform:rotate(28deg)}
+
+.lid{position:absolute;left:50%;top:195px;transform:translateX(-50%);width:92%;height:34px;border:4px solid var(--ink);background:#f6aeb8;z-index:7;box-shadow:inset 0 8px 0 rgba(255,255,255,.28)}
+.lid:after{content:"";position:absolute;left:4%;right:4%;top:8px;height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 12px);opacity:.7}
+
+.cup{position:absolute;left:50%;top:226px;transform:translateX(-50%);width:84%;height:310px;clip-path:polygon(7% 0,93% 0,84% 100%,16% 100%);border:4px solid var(--ink);border-radius:0 0 34px 34px;background:rgba(255,255,255,.35);overflow:hidden;z-index:2}
+.drink{position:absolute;left:0;right:0;bottom:0;height:88%;z-index:1;opacity:.85}
+.flavor-1 .drink{background:linear-gradient(180deg,#ffe7e7,#ffd3d8)}
+.flavor-2 .drink{background:linear-gradient(180deg,#c99182,#8a5c55)}
+.flavor-3 .drink{background:linear-gradient(180deg,#d7f2ef,#a8e0d8)}
+.flavor-4 .drink{background:linear-gradient(180deg,#fff7a9,#f5e66a)}
+
+.cup:before{content:"";position:absolute;top:5%;left:8%;width:18%;height:82%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.06));z-index:8;transform:rotate(5deg)}
+.cup:after{content:"";position:absolute;top:0;right:7%;width:16%;height:100%;background:rgba(0,0,0,.08);z-index:7}
+
+.face{position:absolute;left:50%;top:35%;transform:translateX(-50%);z-index:9;color:var(--ink)}
+.eye{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--ink);top:0}
+.eye:after{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#fff}
+.eye.l{left:-54px}.eye.r{right:-54px}
+.smile{position:absolute;left:50%;top:18px;width:44px;height:24px;transform:translateX(-50%);border-bottom:5px solid var(--ink);border-radius:0 0 40px 40px}
+.cheek{position:absolute;top:28px;width:18px;height:12px;border-radius:50%;background:#f48aa0;opacity:.65}.cheek.l{left:-76px}.cheek.r{right:-76px}
+.flavor-2 .eye.r{display:none}.flavor-2 .wink{position:absolute;right:-54px;top:7px;width:28px;height:14px;border-bottom:5px solid var(--ink);border-radius:0 0 28px 28px;transform:rotate(-8deg)}
+.flavor-3 .eye{display:none}.flavor-3 .happy{position:absolute;top:4px;width:28px;height:14px;border-top:5px solid var(--ink);border-radius:28px 28px 0 0}.flavor-3 .happy.l{left:-58px}.flavor-3 .happy.r{right:-58px}
+.flavor-4 .eye{background:#e84b68;border-radius:50% 50% 0 50%;transform:rotate(45deg)}.flavor-4 .eye:after{display:none}.flavor-4 .eye:before{content:"";position:absolute;left:0;top:-10px;width:24px;height:24px;border-radius:50%;background:#e84b68}.flavor-4 .eye.r{transform:rotate(45deg)}
+
+.boba-pool{position:absolute;left:7%;right:7%;bottom:5%;height:42%;z-index:10}
+.selfie-boba{position:absolute;border-radius:50%;background-size:cover;background-position:center;border:3px solid #111;box-shadow:0 6px 10px rgba(0,0,0,.4);animation:float 4.6s ease-in-out infinite alternate;z-index:10;cursor:pointer;transition:transform .28s ease, box-shadow .28s ease, z-index .1s ease}
+.selfie-boba:after{display:none}.selfie-boba:before{display:none}
+.selfie-boba.big{border:5px solid #151515;z-index:18;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 13px 20px rgba(0,0,0,.5),0 0 18px rgba(255,255,255,.45),inset -8px -10px 16px rgba(0,0,0,.25)}.selfie-boba.zoomed{animation:none!important;transform:scale(2)!important;z-index:999!important;box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 9px rgba(21,21,21,.92),0 20px 45px rgba(0,0,0,.65),0 0 30px rgba(255,216,77,.75)!important}
+.selfie-boba.rise{animation:rise 1.15s ease-in-out forwards}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y))}}
+@keyframes rise{0%{transform:translate(0,0) scale(1)}45%{transform:translate(var(--sx),-115px) scale(1.28)}100%{transform:translate(var(--x),var(--y)) scale(1)}}
+
+#progress{position:fixed;top:12px;right:14px;width:200px;background:rgba(0,0,0,.45);padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);z-index:100;backdrop-filter:blur(8px)}
+#signup-check{position:fixed;top:12px;left:14px;z-index:120}
+#signup-toggle{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-weight:950;cursor:pointer;backdrop-filter:blur(8px)}
+#signup-menu{display:none;margin-top:8px;width:310px;max-height:420px;overflow:hidden;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 18px 45px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+#signup-menu.open{display:block}
+.signup-title{padding:12px;color:#ffd84d;font-size:13px;font-weight:900;line-height:1.25;border-bottom:1px solid rgba(255,255,255,.12)}
+#signup-list{max-height:340px;overflow-y:auto;padding:6px 0}
+.signup-row{padding:8px 12px;font-size:13px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.08)}
+.signup-row:last-child{border-bottom:none}
+#bar{height:8px;background:rgba(255,255,255,.26);border-radius:999px;overflow:hidden}
+#fill{height:100%;width:0%;background:linear-gradient(90deg,#e84b68,#ffd84d);box-shadow:0 0 12px rgba(255,216,77,.6)}
+#percent{text-align:center;font-weight:950;margin-top:4px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);font-size:12px}
+
+@media(max-width:900px){
+  #progress{top:62px;left:50%;right:auto;transform:translateX(-50%);width:min(86vw,340px);z-index:100}
+  #bar{height:8px}
+  #percent{font-size:12px}
+  #signup-check{top:104px;left:50%;transform:translateX(-50%);width:min(86vw,340px)}
+  #signup-toggle{width:100%}
+  #signup-menu{width:100%;max-height:360px}
+  #signup-list{max-height:280px}
+  body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
+  #cup-row{position:relative;left:auto;top:auto;transform:none;width:100%;height:auto;display:grid;grid-template-columns:1fr;gap:34px;margin:128px auto 90px;padding:20px 18px 100px}
+  .cup-wrap{width:min(88vw,360px);height:520px;min-height:520px;margin:0 auto;transform:none!important}
+  .dome{top:72px;height:100px}
+  .lid{top:165px}
+  .cup{top:196px;height:300px}
+  .straw{height:220px;top:-12px}
+  #left-stack{position:fixed;font-size:54px;opacity:.42;z-index:1}
+  .selfie-boba{transform:scale(1)}
+}
+</style>
+</head>
+<body>
+<div id="logo-bg"><img src="Lime_Street_Elementary_School_logo_template_300.png"></div>
+<header>STAFF APPRECIATION</header>
+<div id="signup-check">
+  <button id="signup-toggle">✅ Check Your Selfie</button>
+  <div id="signup-menu">
+    <div class="signup-title">Double check your selfie is in — ready for Staff Appreciation Week.</div>
+    <div id="signup-list"></div>
+  </div>
+</div>
+<div id="left-stack">LIME<br>STREET<br>BEARS</div>
+
+<div id="cup-row">
+  <div class="cup-wrap flavor-1"><div class="straw"></div><div class="dome"></div><div class="lid"></div><div class="cup"><div class="drink"></div><div class="face"><span class="eye l"></span><span class="eye r"></span><span class="cheek l"></span><span class="cheek r"></span><span class="smile"></span></div><div class="boba-pool" id="pool1"></div></div></div>
+  <div class="cup-wrap flavor-2"><div class="straw"></div><div class="lid"></div><div class="cup"><div class="drink"></div><div class="face"><span class="eye l"></span><span class="wink"></span><span class="smile"></span></div><div class="boba-pool" id="pool2"></div></div></div>
+  <div class="cup-wrap flavor-3"><div class="straw"></div><div class="dome"></div><div class="lid"></div><div class="cup"><div class="drink"></div><div class="face"><span class="happy l"></span><span class="happy r"></span><span class="cheek l"></span><span class="cheek r"></span><span class="smile"></span></div><div class="boba-pool" id="pool3"></div></div></div>
+  <div class="cup-wrap flavor-4"><div class="straw"></div><div class="lid"></div><div class="cup"><div class="drink"></div><div class="face"><span class="eye l"></span><span class="eye r"></span><span class="smile"></span></div><div class="boba-pool" id="pool4"></div></div></div>
+</div>
+
+<div id="progress"><div id="bar"><div id="fill"></div></div><div id="percent">0%</div></div>
+
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbxXlTv0mutHUVSoG2gKP2By_6gkeKPY-Won5yt6jZotNig_xs5SDz6ul2Kam9blC3Tj7Q/exec";
+const TOTAL=110;
+const pools=["pool1","pool2","pool3","pool4"].map(id=>document.getElementById(id));
+const signupToggle=document.getElementById("signup-toggle");
+const signupMenu=document.getElementById("signup-menu");
+const signupList=document.getElementById("signup-list");
+
+function getPhotoUrl(url){if(!url)return"";if(url.includes("id="))return`https://lh3.googleusercontent.com/u/0/d/${url.split("id=")[1].split("&")[0]}`;if(url.includes("/d/"))return`https://lh3.googleusercontent.com/u/0/d/${url.split("/d/")[1].split("/")[0]}`;return url}
+
+async function load(){
+  const res=await fetch(API_URL+"?t="+Date.now());
+  const data=await res.json();
+  const list=[...(data.available||[]),...(data.played||[])];
+  const signedUp=list.filter(p=>getPhotoUrl(p.photo));
+  const photos=signedUp.map(p=>getPhotoUrl(p.photo)).filter(Boolean);
+  renderSignupList(signedUp);
+  pools.forEach(p=>p.innerHTML="");
+
+  photos.forEach((url,i)=>{
+    const el=document.createElement("div");
+    const big=i%6===0;
+    const size=big?54:36;
+    el.className="selfie-boba"+(big?" big":"");
+    el.style.width=size+"px";
+    el.style.height=size+"px";
+    el.style.left=Math.random()*82+"%";
+    el.style.top=Math.random()*72+"%";
+    el.style.setProperty("--x",(Math.random()*38-19)+"px");
+    el.style.setProperty("--y",(Math.random()*34-22)+"px");
+    el.style.setProperty("--sx",(Math.random()*100-50)+"px");
+    el.style.backgroundImage=`url('${url}')`;
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const existing = document.querySelector('.selfie-boba.zoomed');
+      if (existing && existing !== el) existing.classList.remove('zoomed');
+      el.classList.add('zoomed');
+      window.clearTimeout(el._zoomTimer);
+      el._zoomTimer = window.setTimeout(() => {
+        if (el && el.classList) el.classList.remove('zoomed');
+      }, 1800);
+    });
+    pools[i%4].appendChild(el);
+  });
+
+  const pct=Math.min(100,Math.round((photos.length/TOTAL)*100));
+  document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("percent").innerText=pct+"% of staff joined • "+photos.length+" / "+TOTAL;
+}
+
+function renderSignupList(list){
+  signupList.innerHTML="";
+  if(!list.length){
+    signupList.innerHTML='<div class="signup-row">No selfies submitted yet.</div>';
+    return;
+  }
+  list
+    .map(p=>p.name||"Unnamed Staff")
+    .sort((a,b)=>a.localeCompare(b))
+    .forEach(name=>{
+      const row=document.createElement("div");
+      row.className="signup-row";
+      row.textContent=name;
+      signupList.appendChild(row);
+    });
+}
+
+function stir(){
+  document.querySelectorAll('.straw').forEach(s=>{s.classList.remove('stir');void s.offsetWidth;s.classList.add('stir')});
+  document.querySelectorAll('.selfie-boba').forEach((b,i)=>{
+    b.classList.remove('rise');
+    b.style.setProperty('--sx',(Math.random()*130-65)+'px');
+    setTimeout(()=>b.classList.add('rise'),i*8);
+  });
+  setTimeout(()=>document.querySelectorAll('.selfie-boba').forEach(b=>b.classList.remove('rise')),1300);
+}
+
+document.querySelectorAll('.cup-wrap,.straw').forEach(el=>el.addEventListener('click',(e)=>{
+  if(e.target.closest('.selfie-boba')) return;
+  stir();
+}));
+signupToggle.addEventListener('click',(e)=>{
+  e.stopPropagation();
+  signupMenu.classList.toggle('open');
+});
+document.addEventListener('click',(e)=>{
+  if(!e.target.closest('#signup-check')) signupMenu.classList.remove('open');
+});
+load();
+setInterval(load,15000);
+</script>
+</body>
+</html>
